@@ -66,4 +66,15 @@ assert(tostring(err):find("get Kotlin releases failed: ", 1, true), "unexpected 
 assert(tostring(err):find("no such host", 1, true), "the connection error must be included: " .. tostring(err))
 networkDown = false
 
+for _, body in ipairs({
+    "<html><body><form>Sign in</form></body></html>",
+    "<html><body><main>Release notes</main></body></html>",
+    "<table><tbody><tr><td><b>2.4</b></td></tr></tbody></table>",
+}) do
+    page = body
+    ok, err = pcall(plugin.Available, plugin, {})
+    assert(not ok, "a successful request without any release must raise an error")
+    assert(tostring(err):find("no release in https://kotlinlang.org/docs/releases.html", 1, true), tostring(err))
+end
+
 print("PASS: Available lists versions and raises when the releases page cannot be read")

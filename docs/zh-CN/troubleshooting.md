@@ -50,7 +50,7 @@ Kotlin/Native 是单独的发布资源，只有当 JetBrains 为主机提供预�
 
 `latest` 会读取 kotlinlang.org 上的 Kotlin 发布表格。如果无法读取该页面，vfox 会
 以 `get Kotlin releases failed: HTTP <状态码>`（或连接错误）停止。如果页面可以读取，但没有
-列出任何 `X.Y.Z` 发布版本，vfox 会以 `No Kotlin release is listed, so latest cannot be resolved.`
+列出任何 `X.Y.Z` 发布版本，vfox 会以 `get Kotlin releases failed: no release in https://kotlinlang.org/docs/releases.html`
 停止。这两种情况都请改用具体版本号安装。
 
 ## 编译器已安装但版本较旧

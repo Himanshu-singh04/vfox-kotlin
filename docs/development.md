@@ -50,8 +50,8 @@ vfox loads `metadata.lua`, calls a hook when a command needs it, and puts
   release lines at the top of the page, such as `2.4`, are skipped. A failed
   request raises `get Kotlin releases failed: HTTP <status>` (or the connection
   error) instead of returning an empty list, so `vfox search` and `latest` say
-  why no versions are listed. A page that parses to no releases returns an
-  empty list.
+  why no versions are listed. If the page contains no `X.Y.Z` release,
+  `Available` raises an error naming the page. vfox does not cache the failure.
 - `PreInstall` formats `lib/util.lua`'s URL with the version twice. It sends a
   HEAD request and raises `Current version information not detected.` unless
   the answer is 200. For a version at or above 1.9.0-RC it GETs `<url>.sha256`
@@ -59,8 +59,8 @@ vfox loads `metadata.lua`, calls a hook when a command needs it, and puts
   if that fails; otherwise it returns no checksum. 1.9.0-Beta is below 1.9.0-RC,
   and JetBrains publishes no checksum for it. `version` in
   the result is the name vfox installs under, which is why `latest` is resolved
-  to a concrete release here; when the list is empty, `latest` raises
-  `No Kotlin release is listed, so latest cannot be resolved.` It also probes
+  to a concrete release here. A release page failure is reported by
+  `Available`. `PreInstall` also probes
   the per-platform Kotlin/Native asset from `lib/util.lua`; when the HEAD
   request succeeds, the archive is returned in `addition` (with its own
   `.sha256` when one exists), so vfox downloads and extracts it as a second

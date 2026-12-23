@@ -58,7 +58,7 @@ cause; retry, or use `vfox --debug install kotlin@<version>` to see the request.
 `latest` reads the Kotlin release table at kotlinlang.org. If that page cannot
 be read, vfox stops with `get Kotlin releases failed: HTTP <status>` (or a
 connection error). If the page is read but lists no `X.Y.Z` release, vfox stops
-with `No Kotlin release is listed, so latest cannot be resolved.` In both cases,
+with `get Kotlin releases failed: no release in https://kotlinlang.org/docs/releases.html` In both cases,
 install a version by number instead.
 
 ## The compiler is installed but the version is old

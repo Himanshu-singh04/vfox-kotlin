@@ -35,7 +35,7 @@ assert(not tostring(err):find("attempt to index", 1, true), "latest must not ind
 mode = "empty"
 ok, err = pcall(plugin.PreInstall, plugin, { version = "latest" })
 assert(not ok, "latest must fail when no release is listed")
-assert(tostring(err):find("No Kotlin release is listed", 1, true), "unexpected error: " .. tostring(err))
+assert(tostring(err):find("no release in https://kotlinlang.org/docs/releases.html", 1, true), "unexpected error: " .. tostring(err))
 assert(not tostring(err):find("attempt to index", 1, true), "latest must not index an empty list: " .. tostring(err))
 
 print("PASS: latest reports a releases page that cannot be read or lists no release")
